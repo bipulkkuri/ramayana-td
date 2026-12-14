@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Little Ramayana — Storybook Defense</title>
+    <script type="module" crossorigin src="/assets/index-nzpL9enr.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-D3gDOHFE.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hud-bar">
+        <div class="brand-group">
+          <span class="brand-badge">7 KANDAS • EDUCATIONAL STORYBOOK TD</span>
+          <h1 class="brand-title">LITTLE RAMAYANA</h1>
+        </div>
+
+        <div class="hud-stats" aria-label="Game status">
+          <div class="stat-pill stat-coins">
+            <span class="stat-label">COINS</span>
+            <strong id="hud-coins" class="stat-value">150</strong>
+          </div>
+          <div class="stat-pill stat-hearts">
+            <span class="stat-label">LOTUS HEARTS</span>
+            <strong id="hud-hearts" class="stat-value">20 / 20</strong>
+          </div>
+          <div class="stat-pill stat-kanda">
+            <span class="stat-label">KANDA</span>
+            <strong id="hud-kanda" class="stat-value">1 / 7</strong>
+          </div>
+          <div class="stat-pill stat-wave">
+            <span class="stat-label">EVENT WAVE</span>
+            <strong id="hud-wave" class="stat-value">1 / 5</strong>
+          </div>
+        </div>
+
+        <div class="hud-actions">
+          <button id="btn-chapters" type="button" class="pill-btn pill-gold">
+            7 Kandas
+          </button>
+          <button id="btn-codex" type="button" class="pill-btn pill-lotus">
+            Stickers
+          </button>
+          <button
+            id="btn-speed"
+            type="button"
+            class="pill-btn pill-sky"
+            aria-pressed="false"
+          >
+            Speed: 1x
+          </button>
+          <button id="btn-reroll" type="button" class="pill-btn pill-lotus">
+            New Map
+          </button>
+          <button id="btn-start-wave" type="button" class="pill-btn pill-emerald">
+            Start Wave 1
+          </button>
+        </div>
+      </header>
+
+      <section class="story-strip" aria-label="Current Ramayana story event">
+        <img
+          id="story-portrait"
+          class="story-portrait"
+          src="/portraits/rama.jpg"
+          alt="Story speaker portrait"
+          width="68"
+          height="68"
+        />
+        <div class="story-copy">
+          <div class="story-meta-row">
+            <span id="story-kanda-pill" class="kanda-chip">Kanda 1: Bala Kanda • Learning &amp; Duty</span>
+            <strong id="story-wave-title" class="story-event-title">Wave 1: Joyful Birth in Ayodhya</strong>
+          </div>
+          <p id="story-dialogue-text" class="story-dialogue-text"></p>
+        </div>
+        <div class="story-controls">
+          <button id="btn-read-aloud" type="button" class="pill-btn pill-sky btn-sm">
+            Read Aloud
+          </button>
+          <button id="btn-next-line" type="button" class="pill-btn pill-gold btn-sm">
+            Next Line
+          </button>
+        </div>
+      </section>
+
+      <main class="playfield-layout">
+        <section class="board-card" aria-label="Game board">
+          <div class="canvas-wrap">
+            <canvas
+              id="game-canvas"
+              width="960"
+              height="600"
+              aria-label="Little Ramayana 16 by 10 storybook grid"
+            ></canvas>
+
+            <!-- Between-Wave Sage Boon + Wisdom Quiz Modal -->
+            <div id="boon-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+              <div class="modal-card modal-wide">
+                <p id="boon-kanda-tag" class="modal-tag">EVENT COMPLETE!</p>
+                <h2 id="boon-title" class="modal-title">Sage's Story Quiz &amp; Blessing</h2>
+
+                <div class="quiz-box">
+                  <p id="quiz-question" class="quiz-question"></p>
+                  <div id="quiz-options" class="quiz-options"></div>
+                  <p id="quiz-feedback" class="quiz-feedback hidden"></p>
+                </div>
+
+                <h3 class="boon-heading">Pick 1 Blessing Card for Your Heroes:</h3>
+                <div id="boon-cards" class="boon-cards"></div>
+              </div>
+            </div>
+
+            <!-- Kanda Clear Modal -->
+            <div id="kanda-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+              <div class="modal-card modal-wide">
+                <p class="modal-tag">CHAPTER COMPLETE!</p>
+                <h2 id="kanda-clear-title" class="modal-title">Bala Kanda Complete!</h2>
+                <p id="kanda-clear-summary" class="modal-summary"></p>
+
+                <div class="quiz-box">
+                  <p id="kanda-quiz-question" class="quiz-question"></p>
+                  <div id="kanda-quiz-options" class="quiz-options"></div>
+                  <p id="kanda-quiz-feedback" class="quiz-feedback hidden"></p>
+                </div>
+
+                <button id="btn-next-kanda" type="button" class="pill-btn pill-emerald">
+                  Continue to Next Kanda
+                </button>
+              </div>
+            </div>
+
+            <!-- Victory / Try Again Modal -->
+            <div id="end-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+              <div class="modal-card">
+                <p id="end-tag" class="modal-tag">STORY COMPLETE</p>
+                <h2 id="end-title" class="modal-title">Dharma Shines Bright!</h2>
+                <p id="end-summary" class="modal-summary"></p>
+                <button id="btn-replay" type="button" class="pill-btn pill-emerald">
+                  Play From Bala Kanda
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="board-footer">
+            <span id="status-hint" class="status-hint">
+              Select a cute hero on the right and click a garden tile to help!
+            </span>
+            <span id="map-seed-label" class="seed-label">Map #0000</span>
+          </div>
+        </section>
+
+        <aside class="side-dock" aria-label="Heroes and inspector">
+          <section class="story-panel">
+            <div class="panel-header">
+              <h2>Call Heroes</h2>
+              <span class="panel-sub">Keys 1–4</span>
+            </div>
+            <div id="hero-cards" class="hero-cards"></div>
+          </section>
+
+          <section id="inspector-panel" class="story-panel">
+            <div class="panel-header">
+              <h2>Hero Helper</h2>
+              <span id="inspector-badge" class="panel-sub">None selected</span>
+            </div>
+            <div id="inspector-body" class="inspector-body">
+              <p class="inspector-empty">
+                Click any hero on the map to see their range, level them up, or rest them for 75% Coins.
+              </p>
+            </div>
+          </section>
+
+          <section class="story-panel legend-panel">
+            <h2>Sacred Blessing Pads</h2>
+            <div class="legend-item">
+              <span class="legend-dot dot-wind"></span>
+              <span><strong>Vayu Wind:</strong> +25% Attack Speed</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot dot-lotus"></span>
+              <span><strong>Lotus Light:</strong> +25% Range &amp; +15% Crit</span>
+            </div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <!-- 7 Kandas Chapter Select Modal -->
+    <div id="chapters-modal" class="page-modal hidden" role="dialog" aria-modal="true">
+      <div class="page-modal-card">
+        <div class="page-modal-header">
+          <div>
+            <p class="modal-tag">RAMAYANA CHAPTERS</p>
+            <h2 class="modal-title">Choose Any of the 7 Kandas</h2>
+          </div>
+          <button id="btn-close-chapters" type="button" class="pill-btn pill-sky btn-sm">
+            Close
+          </button>
+        </div>
+        <div id="chapters-grid" class="chapters-grid"></div>
+      </div>
+    </div>
+
+    <!-- Character Sticker Book / Codex Modal -->
+    <div id="codex-modal" class="page-modal hidden" role="dialog" aria-modal="true">
+      <div class="page-modal-card">
+        <div class="page-modal-header">
+          <div>
+            <p class="modal-tag">STORYBOOK STICKER ALBUM</p>
+            <h2 class="modal-title">Meet the Ramayana Characters</h2>
+          </div>
+          <button id="btn-close-codex" type="button" class="pill-btn pill-sky btn-sm">
+            Close
+          </button>
+        </div>
+        <div id="codex-grid" class="codex-grid"></div>
+      </div>
+    </div>
+
+  </body>
+</html>
